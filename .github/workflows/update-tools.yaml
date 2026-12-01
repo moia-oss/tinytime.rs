@@ -34,7 +34,7 @@ jobs:
           sed -i 's/channel = "[^"]*"/channel = "nightly-${{ steps.get-rust-version.outputs.nightly_date }}"/g' rust-toolchain-nightly.toml
       - name: Create Pull Request for Rust
         if: steps.get-rust-version.outputs.current_version != steps.get-rust-version.outputs.latest_version
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           commit-message: "chore: update Rust versions"
           title: "chore: update Rust versions"
@@ -56,14 +56,14 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: jdx/mise-action@9b200bcecbfd6303e69a4a261b2e09e3757440a7 # v5.2.0
+      - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
         with:
           install: false
           minimum_release_age: 14d
       - name: Update mise-managed tools
         run: mise upgrade --local --bump --yes
       - name: Create Pull Request for mise tools
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           commit-message: "chore: update mise-managed tools"
           title: "chore: update mise-managed tools"
